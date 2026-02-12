@@ -1,0 +1,77 @@
+
+
+import math
+
+
+def calculate_tiles_method1(L, W, size):
+    return math.ceil(L / size) * W
+
+
+def calculate_tiles_method2(L, W, size):
+    return math.ceil(W / size) * L
+
+
+def find_optimal_tiling(L, W, A, X, B, Y, C, Z):
+
+    min_cost = float('inf')
+    result = {'A': 0, 'B': 0, 'C': 0, 'cost': 0}
+
+    # Tile A
+    tiles_a1 = calculate_tiles_method1(L, W, A)
+    tiles_a2 = calculate_tiles_method2(L, W, A)
+    tiles_a = min(tiles_a1, tiles_a2)
+    cost_a = tiles_a * X
+
+    if cost_a < min_cost:
+        min_cost = cost_a
+        result = {'A': tiles_a, 'B': 0, 'C': 0, 'cost': cost_a}
+
+    # Tile B
+    tiles_b1 = calculate_tiles_method1(L, W, B)
+    tiles_b2 = calculate_tiles_method2(L, W, B)
+    tiles_b = min(tiles_b1, tiles_b2)
+    cost_b = tiles_b * Y
+
+    if cost_b < min_cost:
+        min_cost = cost_b
+        result = {'A': 0, 'B': tiles_b, 'C': 0, 'cost': cost_b}
+
+    # Tile C
+    tiles_c1 = calculate_tiles_method1(L, W, C)
+    tiles_c2 = calculate_tiles_method2(L, W, C)
+    tiles_c = min(tiles_c1, tiles_c2)
+    cost_c = tiles_c * Z
+
+    if cost_c < min_cost:
+        min_cost = cost_c
+        result = {'A': 0, 'B': 0, 'C': tiles_c, 'cost': cost_c}
+
+    return result
+
+
+def main():
+
+    print("Enter room dimensions:")
+    L, W = map(float, input("Length Width (e.g., 6 4): ").split())
+
+    print("\nEnter tile specifications (size cost):")
+    A, X = map(float, input("Tile A (e.g., 1 2): ").split())
+    B, Y = map(float, input("Tile B (e.g., 2 3): ").split())
+    C, Z = map(float, input("Tile C (e.g., 3 6): ").split())
+
+    if L <= 0 or W <= 0 or A <= 0 or B <= 0 or C <= 0:
+        print("All values must be positive")
+        return
+
+    result = find_optimal_tiling(L, W, A, X, B, Y, C, Z)
+
+    print("\nOptimal Tiling Result")
+    print("----------------------")
+    print(f"Tiles of size A: {int(result['A'])}")
+    print(f"Tiles of size B: {int(result['B'])}")
+    print(f"Tiles of size C: {int(result['C'])}")
+    print(f"Total Cost: {int(result['cost'])}")
+
+
+if __name__ == "__main__":
+    main()
